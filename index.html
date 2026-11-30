@@ -208,7 +208,6 @@
 <div class="wrap">
   <div id="countdown"></div>
   <div id="resumo"></div>
-  <div class="glass seg-top" id="abasTopo"></div>
   <main id="view"></main>
 </div>
 
@@ -490,7 +489,7 @@ function tick(){
 /* ===================== TELAS ===================== */
 var ABAS=[['semana','Semana',I.calchk],['convidados','Embarque',I.people],['casas','Casas',I.house],['itens','Itens',I.cart],['pagamentos','Pagamentos',I.card]];
 var aba = lsGet('f30.aba','semana'), editando=false, filtro='todos', busca='';
-function go(t){aba=t;editando=false;busca='';lsSet('f30.aba',t);render();var y=document.getElementById('abasTopo').getBoundingClientRect().top+window.scrollY-10;window.scrollTo(0,Math.min(window.scrollY,y));}
+function go(t){aba=t;editando=false;busca='';lsSet('f30.aba',t);render();var y=document.getElementById('view').getBoundingClientRect().top+window.scrollY-14;window.scrollTo(0,Math.min(window.scrollY,y));}
 
 function linha(x,principal,sec,dir,cls){
   return '<div class="row'+(x.done?' done':'')+(cls?' '+cls:'')+'" onclick="toggle(\''+x.key+'\')">'+
@@ -511,7 +510,6 @@ function resumo(){
   '</div>';
 }
 function abas(){
-  document.getElementById('abasTopo').innerHTML=ABAS.map(function(a){return '<button class="'+(aba===a[0]?'on':'')+'" onclick="go(\''+a[0]+'\')">'+a[2]+a[1]+'</button>';}).join('');
   document.getElementById('abasBaixo').innerHTML=ABAS.map(function(a){return '<button class="tab'+(aba===a[0]?' on':'')+'" onclick="go(\''+a[0]+'\')">'+a[2]+a[1]+'</button>';}).join('');
 }
 
