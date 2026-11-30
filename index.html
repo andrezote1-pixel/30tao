@@ -134,6 +134,21 @@
   .arrow{color:var(--acc);font-weight:700;margin-right:6px}
 
   .card{padding:4px 6px;margin-bottom:12px}
+  .ed{flex:0 0 32px;height:32px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#e3edff;color:var(--acc)}
+  .ed svg{width:16px;height:16px}
+  .editing .ed{display:flex}
+  .mini{font-size:13px;margin-top:4px;line-height:1.5}
+  .stat .mini b{font-size:15px;display:inline;letter-spacing:0}
+  .tl{padding:6px 12px}
+  .tl-it{padding:10px 0 10px 16px;border-left:3px solid var(--acc2);margin-left:4px;position:relative}
+  .tl-it+.tl-it{border-top:1px solid rgba(11,34,73,.06)}
+  .tl-it:before{content:'';position:absolute;left:-7.5px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--acc2);border:2px solid #fff}
+  .tl-it.ok{opacity:.55}
+  .tl-it.ok:before{background:var(--ok)}
+  .tl-q{font-weight:800;font-size:14px;margin-bottom:3px}
+  .tl-p{font-size:13.5px;line-height:1.4;margin-top:2px}
+  .tl-c{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--acc);background:#e3edff;border-radius:999px;padding:1px 7px 1px 5px;margin-right:6px;vertical-align:1px}
+  .tl-c svg{width:12px;height:12px}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
   .stat{padding:12px 14px}
   .stat b{display:block;font-size:26px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
@@ -171,8 +186,8 @@
   .sheet .acts button{flex:1;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:700}
   .b-cancel{background:#eef2f8;color:var(--mut)}
   .b-ok{background:var(--acc);color:#fff}
-  @media (max-width:430px){ .seg-top button:not(.on) svg{display:none} .seg-top button{padding:10px 7px} }
-  @media (max-width:370px){ .sum b{font-size:18px} .seg-top button{font-size:12px} .badge{flex-basis:80px} .cd b{font-size:26px} }
+  @media (max-width:430px){ .seg-top{gap:0;padding:4px} .seg-top button:not(.on) svg{display:none} .seg-top button{padding:9px 5px;font-size:12.5px} .seg-top button.on svg{width:15px;height:15px;flex-basis:15px} }
+  @media (max-width:370px){ .sum b{font-size:18px} .seg-top button{font-size:11px;padding:8px 3px} .badge{flex-basis:80px} .cd b{font-size:26px} }
 </style>
 </head>
 <body>
@@ -220,7 +235,8 @@ var I={
   pencil:ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
   party:ic('<path d="M5.8 11.3 2 22l10.7-3.8"/><path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01M22 2l-2.2.7a2.9 2.9 0 0 0-1.9 3.5c.2.8-.4 1.7-1.3 1.7h-.4c-.9 0-1.6.7-1.7 1.6L14 13"/><path d="M11 13c1.9 1.9 2.8 4.1 2 4.9s-3-.1-4.9-2-2.8-4.1-2-4.9 3-.1 4.9 2z"/>'),
   fork:ic('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>'),
-  chev:ic('<path d="M9 18l6-6-6-6"/>')
+  chev:ic('<path d="M9 18l6-6-6-6"/>'),
+  house:ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>')
 };
 
 /* ===================== DADOS INICIAIS ===================== */
@@ -345,6 +361,29 @@ var ITENS = [
   ['Feijoada · compras para 45','Coisas da Sarah']
 ];
 
+/* Hospedagem: [casa, nome, dia da chegada ('' = a definir), hora, observação] */
+var CASAS = ['Casa do André','Casa do pai','Hotel'];
+var HOSPEDES = [
+  ['Casa do pai','Letícia (irmã)','2026-12-03','','de carro'],
+  ['Casa do pai','Ana Clara (cunhada)','2026-12-03','','de carro, com a Letícia'],
+  ['Casa do pai','Tia Nicinha','2026-12-05','02h',''],
+  ['Casa do pai','Joyce','2026-12-05','02h',''],
+  ['Casa do pai','Yasmim','2026-12-05','02h',''],
+  ['Casa do pai','Enzo','2026-12-05','02h',''],
+  ['Casa do pai','Thiago Rosa','2026-12-05','02h',''],
+  ['Casa do pai','Carol (Karol)','2026-12-05','02h',''],
+  ['Casa do pai','Geovana','2026-12-05','02h',''],
+  ['Casa do André','Larissa','2026-12-04','02h',''],
+  ['Casa do André','Sarah','2026-12-04','10h30','de João Pessoa'],
+  ['Casa do André','Ana Clara (irmã)','2026-12-05','02h',''],
+  ['Casa do André','Deivid','2026-12-05','02h',''],
+  ['Casa do André','Emanuel','','','de Porto Nacional'],
+  ['Casa do André','Neurislene','','','de Porto Nacional'],
+  ['Casa do André','João Lucas','','','de Porto Nacional'],
+  ['Casa do André','Manu','','','de Porto Nacional'],
+  ['Hotel','Tio Marcelo','','','de carro, de Brasília']
+];
+
 var PAGAMENTOS = [
   ['2026-12-05','Dono do flutuante','Restante do flutuante (50%)',1800],
   ['2026-12-05','Dono do flutuante','Gerador',300],
@@ -362,6 +401,7 @@ TAREFAS.forEach(function(t,i){BASE['t|'+t[0].slice(5)+'-'+slug(t[1]).slice(0,40)
 CONFIRMADOS.forEach(function(n){BASE['g|'+slug(n)]={type:'g',n:n,pend:false,com:ACOMP[n]||''};});
 PENDENTES.forEach(function(n){BASE['g|'+slug(n)]={type:'g',n:n,pend:true,com:ACOMP[n]||''};});
 ITENS.forEach(function(t){BASE['i|'+slug(t[1]).slice(0,40)]={type:'i',grp:t[0],n:t[1]};});
+HOSPEDES.forEach(function(h){BASE['h|'+slug(h[1])]={type:'h',casa:h[0],n:h[1],day:h[2],hr:h[3],obs:h[4]};});
 PAGAMENTOS.forEach(function(p){BASE['p|'+p[0].slice(5)+'-'+slug(p[1]+'-'+p[2]).slice(0,40)]={type:'p',day:p[0],to:p[1],n:p[2],v:p[3]};});
 function ordemConv(a,b){
   var c=(a.com||a.n).localeCompare(b.com||b.n,'pt');
@@ -449,7 +489,7 @@ function tick(){
 }
 
 /* ===================== TELAS ===================== */
-var ABAS=[['semana','Semana',I.calchk],['convidados','Embarque',I.people],['itens','Itens',I.cart],['pagamentos','Pagamentos',I.card]];
+var ABAS=[['semana','Semana',I.calchk],['convidados','Embarque',I.people],['casas','Casas',I.house],['itens','Itens',I.cart],['pagamentos','Pagamentos',I.card]];
 var aba = lsGet('f30.aba','semana'), editando=false, filtro='todos', busca='';
 function go(t){aba=t;editando=false;busca='';lsSet('f30.aba',t);render();var y=document.getElementById('abasTopo').getBoundingClientRect().top+window.scrollY-10;window.scrollTo(0,Math.min(window.scrollY,y));}
 
@@ -530,6 +570,44 @@ function telaItens(){
   return html;
 }
 
+function minHora(h){var m=/(\d{1,2})h(\d{2})?/.exec(h||''); return m?(+m[1])*60+(+(m[2]||0)):9999;}
+function quando(x){
+  if(!x.day) return 'Chegada a definir';
+  var mad=x.hr&&minHora(x.hr)<360?' (madrugada)':'';
+  var dd=dia(x.day);
+  return (dd[1]?dd[1]+' ':'')+dd[2]+(x.hr?' · '+esc(x.hr)+mad:'');
+}
+function ordemHosp(a,b){return ((a.day||'9')+(String(minHora(a.hr)+10000))).localeCompare((b.day||'9')+(String(minHora(b.hr)+10000)))||a.n.localeCompare(b.n,'pt');}
+function telaCasas(){
+  var hs=todos('h'), cheg=hs.filter(function(x){return x.done;}).length;
+  var html=titulo('Quem fica onde')+
+    '<div class="stats"><div class="glass stat"><span>Já chegaram</span><b>'+cheg+' / '+hs.length+'</b><div class="bar"><i style="width:'+(hs.length?cheg/hs.length*100:0)+'%"></i></div></div>'+
+    '<div class="glass stat"><span>Hóspedes por casa</span><div class="mini">'+CASAS.map(function(c){var n=hs.filter(function(x){return x.casa===c;}).length;return n?'<div>'+esc(c.replace('Casa do ','Casa d. '))+' <b>'+n+'</b></div>':'';}).join('')+'</div></div></div>';
+  // linha do tempo de chegadas
+  var grupos={}, ordem=[];
+  hs.slice().sort(ordemHosp).forEach(function(x){var k=(x.day||'~')+'|'+(x.hr||''); if(!grupos[k]){grupos[k]=[];ordem.push(k);} grupos[k].push(x);});
+  html+='<div class="sec-head"><h2>Chegadas</h2></div><div class="glass card tl">'+ordem.map(function(k){
+    var g=grupos[k], x=g[0], ok=g.every(function(y){return y.done;});
+    var destinos={}; g.forEach(function(y){(destinos[y.casa]=destinos[y.casa]||[]).push(y.n);});
+    return '<div class="tl-it'+(ok?' ok':'')+'"><div class="tl-q">'+quando(x)+'</div>'+Object.keys(destinos).map(function(c){
+      return '<div class="tl-p"><span class="tl-c">'+I.house+esc(c)+'</span>'+esc(destinos[c].join(', '))+'</div>';}).join('')+'</div>';
+  }).join('')+'</div>';
+  // por casa
+  var casas=CASAS.slice(); hs.forEach(function(x){if(casas.indexOf(x.casa)<0) casas.push(x.casa);});
+  casas.forEach(function(c){
+    var lista=hs.filter(function(x){return x.casa===c;}).sort(ordemHosp); if(!lista.length) return;
+    var ok=lista.filter(function(x){return x.done;}).length;
+    html+='<div class="sec-head"><h2>'+esc(c)+'</h2><span class="pill">'+ok+'/'+lista.length+'</span></div>';
+    html+='<div class="glass card">'+lista.map(function(x){
+      var sec=quando(x)+(x.obs?' · '+esc(x.obs):'')+(x.done&&x.at?' · chegou às '+esc(x.at):'');
+      var dir='<span class="ed" onclick="event.stopPropagation();openSheet(\''+x.key+'\')">'+I.pencil+'</span>';
+      return linha(x,esc(x.n),sec,dir);
+    }).join('')+'</div>';
+  });
+  html+='<div class="note">Toque no nome quando a pessoa chegar. Em “Editar”, toque no lápis para mudar casa, dia ou hora.</div>';
+  return html;
+}
+
 function telaPagamentos(){
   var ps=todos('p'), total=0, pago=0;
   ps.forEach(function(x){total+=Number(x.v)||0; if(x.done) pago+=Number(x.v)||0;});
@@ -553,7 +631,7 @@ function telaPagamentos(){
 function render(){
   abas(); resumo();
   var v=document.getElementById('view'), foco=document.activeElement&&document.activeElement.id==='busca';
-  v.innerHTML=aba==='convidados'?telaConvidados():aba==='itens'?telaItens():aba==='pagamentos'?telaPagamentos():telaSemana();
+  v.innerHTML=aba==='convidados'?telaConvidados():aba==='casas'?telaCasas():aba==='itens'?telaItens():aba==='pagamentos'?telaPagamentos():telaSemana();
   v.className=editando?'editing':'';
   if(aba==='convidados'){listaConv(); if(foco){var b=document.getElementById('busca'); b.focus(); b.setSelectionRange(b.value.length,b.value.length);}}
   status();
@@ -571,7 +649,7 @@ function toggle(k){
   var antes={done:!!x.done,at:x.at||''}, agora=!x.done;
   setv(k,{done:agora,at:agora?hora():''});
   var nome=x.type==='p'?x.to:x.n;
-  var msg=x.type==='g'?(agora?nome+' embarcou ✓':nome+' desmarcado'):x.type==='p'?(agora?'Pago: '+nome:'Desmarcado: '+nome):(agora?'Feito ✓':'Desmarcado');
+  var msg=x.type==='h'?(agora?nome+' chegou ✓':nome+' desmarcado'):x.type==='g'?(agora?nome+' embarcou ✓':nome+' desmarcado'):x.type==='p'?(agora?'Pago: '+nome:'Desmarcado: '+nome):(agora?'Feito ✓':'Desmarcado');
   toast(msg,function(){setv(k,antes);});
 }
 function apagar(k){
@@ -583,7 +661,7 @@ function apagar(k){
 /* ===================== FORMULÁRIO (+) ===================== */
 var editKey=null;
 function openSheet(k){
-  editKey=k||null; var x=k?item(k):null, t=x?x.type:({semana:'t',convidados:'g',itens:'i',pagamentos:'p'})[aba], h='';
+  editKey=k||null; var x=k?item(k):null, t=x?x.type:({semana:'t',convidados:'g',casas:'h',itens:'i',pagamentos:'p'})[aba], h='';
   var opDias=DIAS.map(function(d){return '<option value="'+d[0]+'"'+(((x&&x.day)||hoje())===d[0]?' selected':'')+'>'+rotDia(d[0])+'</option>';}).join('');
   if(t==='t') h='<h3>Nova tarefa</h3><label>Dia</label><select id="fDia">'+opDias+'</select><label>Tarefa</label><input id="fN" placeholder="Ex.: Buscar gelo">';
   if(t==='g'){
@@ -594,6 +672,15 @@ function openSheet(k){
   if(t==='i'){
     var grupos=[]; todos('i').forEach(function(y){if(grupos.indexOf(y.grp)<0) grupos.push(y.grp);});
     h='<h3>Novo item</h3><label>Grupo</label><select id="fG">'+grupos.map(function(g){return '<option>'+esc(g)+'</option>';}).join('')+'</select><label>Item</label><input id="fN" placeholder="Ex.: Copos descartáveis">';
+  }
+  if(t==='h'){
+    var casasOp=CASAS.slice(); todos('h').forEach(function(y){if(casasOp.indexOf(y.casa)<0) casasOp.push(y.casa);});
+    var diasOp='<option value="">A definir</option>'+DIAS.map(function(d){return '<option value="'+d[0]+'"'+(x&&x.day===d[0]?' selected':'')+'>'+rotDia(d[0])+'</option>';}).join('');
+    h='<h3>'+(x?'Editar hóspede':'Novo hóspede')+'</h3><label>Nome</label><input id="fN" value="'+esc(x?x.n:'')+'" placeholder="Nome">'+
+      '<label>Onde vai ficar</label><select id="fCasa">'+casasOp.map(function(c){return '<option'+(x&&x.casa===c?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select>'+
+      '<label>Dia da chegada</label><select id="fDia">'+diasOp+'</select>'+
+      '<label>Hora</label><input id="fHr" value="'+esc(x?x.hr:'')+'" placeholder="Ex.: 14h30">'+
+      '<label>Observação</label><input id="fObs" value="'+esc(x?x.obs:'')+'" placeholder="Ex.: de carro, voo, ônibus">';
   }
   if(t==='p') h='<h3>'+(x?'Editar pagamento':'Novo pagamento')+'</h3><label>Dia</label><select id="fDia">'+opDias+'</select>'+
     '<label>Para quem</label><input id="fTo" value="'+esc(x?x.to:'')+'" placeholder="Ex.: Fotógrafo">'+
@@ -613,6 +700,7 @@ function salvarSheet(t){
   if(t==='t'){dados.day=val('fDia');dados.ord=Date.now();}
   if(t==='g'){dados.pend=false;dados.com=val('fCom');}
   if(t==='i'){dados.grp=val('fG');}
+  if(t==='h'){dados.casa=val('fCasa');dados.day=val('fDia');dados.hr=val('fHr');dados.obs=val('fObs');}
   if(t==='p'){dados.day=val('fDia');dados.to=val('fTo');dados.v=parseFloat(val('fV').replace(/\./g,'').replace(',','.'))||0;}
   setv(k,dados); closeSheet(); toast('Salvo');
 }
