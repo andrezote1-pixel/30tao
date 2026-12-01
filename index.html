@@ -278,12 +278,12 @@ var TAREFAS = [
 var CONFIRMADOS = [
   'Amelice Aires (mãe)','Ana Carolina G. Ferraz Rosa (Karol)','Ana Clara (cunhada)','Ana Clara (irmã)',
   'Ana Karolina (amiga da Thellma)','Ana Karoliny Nogueira Mendes','André Gonzaga Aires','Arlan','Bruna Galvão','Bruno',
-  'Carol Dentista','Daniela Durval (MBA)','Irmão do Heliney','Deivid (cunhado)','Douglas Marques','Douglas Silva','Acompanhante do Heliney',
-  'Edmar Vinicius','Ellayne Czuryto','Enzo Gabriel','Esposa do Junior Jurema','Esposa do Romário',
+  'Carol Dentista','Daniela Durval (MBA)','Irmão do Heliney','Deivid (cunhado)','Douglas Marques','Douglas Silva','Acompanhante do Heliney','Namorada do Edmar',
+  'Edmar Vinicius','Ellayne Czuryto','Enzo Gabriel','Esposa do Junior Cantuário','Esposa do Romário',
   'Eunice Gonzaga (Tia Nicinha)','Flávia (namorada do pai)','Fernanda Carla Zanom','Fernanda Ernesto',
   'Flavia Beraldo (Tia Flávia)','Francisco Emanuel Aires Manduca','Gabriel Teodoro de Barros','Geovana Ferraz','Heliney',
   'Ian Bruno','Isadora Andrade','Isaías Fernandes','João Lucas','José Ribeiro','Joyce Gonzaga Ferraz',
-  'Juliana Nogueira Fernandes Sá','Junior Jurema (aluno)','Larissa Aires da Silva','Larissa Cléo (prima da Thellma)',
+  'Juliana Nogueira Fernandes Sá','Junior Cantuário (aluno)','Larissa Aires da Silva','Larissa Cléo (prima da Thellma)',
   'Leandro Martins (Léo)','Lemuel Rodrigues Siqueira','Letícia (irmã)','Lourena Ferreira','Lourrayne Leobas Ayres Manduca',
   'Luan Lyon','Luana Prado','Madrinha Leidy','Manu','Marcelo Gonzaga Peres (Tio Marcelo)','Maria (filha do Orlando)',
   'Maria Isabel Leal Rodrigues (Mabel)','Mauricio Gonzaga (pai)','Monica de Souza Lima','Namorado da Carol Dentista',
@@ -302,7 +302,16 @@ var ACOMP = {
   'Acompanhante do Heliney':'Heliney',
   'Ana Clara (cunhada)':'Letícia (irmã)',
   'Deivid (cunhado)':'Ana Clara (irmã)',
-  'Esposa do Junior Jurema':'Junior Jurema (aluno)',
+  'Esposa do Junior Cantuário':'Samuel (aluno)',
+  'Junior Cantuário (aluno)':'Samuel (aluno)',
+  'Douglas Silva':'Samuel (aluno)',
+  'Arlan':'Monica de Souza Lima',
+  'Suênia Claudia Oliveira Pimentel':'Leandro Martins (Léo)',
+  'Ramon Valuá Oliveira':'Leandro Martins (Léo)',
+  'Ellayne Czuryto':'Leandro Martins (Léo)',
+  'Viviane':'Bruno',
+  'Tia Cleusa':'Amelice Aires (mãe)',
+  'Namorada do Edmar':'Edmar Vinicius',
   'Esposa do Romário':'Romário',
   'Namorado da Carol Dentista':'Carol Dentista',
   'Amelice Aires (mãe)':'Orlando',
@@ -402,11 +411,16 @@ PENDENTES.forEach(function(n){BASE['g|'+slug(n)]={type:'g',n:n,pend:true,com:ACO
 ITENS.forEach(function(t){BASE['i|'+slug(t[1]).slice(0,40)]={type:'i',grp:t[0],n:t[1]};});
 HOSPEDES.forEach(function(h){BASE['h|'+slug(h[1])]={type:'h',casa:h[0],n:h[1],day:h[2],hr:h[3],obs:h[4]};});
 PAGAMENTOS.forEach(function(p){BASE['p|'+p[0].slice(5)+'-'+slug(p[1]+'-'+p[2]).slice(0,40)]={type:'p',day:p[0],to:p[1],n:p[2],v:p[3]};});
+function caminhoConv(x){
+  if(!x.com) return [x.n];
+  var p=[x.n], r=x.com, i=0;
+  while(r && i<6){ p.unshift(r); r=ACOMP[r]; i++; }
+  return p;
+}
 function ordemConv(a,b){
-  var c=(a.com||a.n).localeCompare(b.com||b.n,'pt');
-  if(c) return c;
-  if(!a.com!==!b.com) return a.com?1:-1;
-  return a.n.localeCompare(b.n,'pt');
+  var pa=caminhoConv(a), pb=caminhoConv(b);
+  for(var i=0;i<Math.min(pa.length,pb.length);i++){ var c=pa[i].localeCompare(pb[i],'pt'); if(c) return c; }
+  return pa.length-pb.length;
 }
 
 /* ===================== ESTADO / SINCRONIZAÇÃO ===================== */
